@@ -1,10 +1,16 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-export default function CardBarbearia({ nome, imagem, avaliacao, distancia, onPress }) {
+export default function CardBarbearia({ nome, imagem, avaliacao, distancia }) {
+
+const navigation = useNavigation();
 
 return (
 
-<TouchableOpacity style={styles.card} onPress={onPress}>
+<TouchableOpacity 
+style={styles.card} 
+onPress={() => navigation.navigate("Barbearia",{ barbearia: nome })}
+>
 
 <Image
 source={{ uri: imagem }}
